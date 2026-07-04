@@ -1,0 +1,857 @@
+export interface Ingredient {
+  item: string;
+  amount: string;
+  unit: string;
+}
+
+export interface Recipe {
+  id: number;
+  name: string;
+  category: string;
+  emoji: string;
+  time: string;
+  servings: number;
+  difficulty: "Easy" | "Medium" | "Hard";
+  color: string;
+  description: string;
+  ingredients: Ingredient[];
+  steps: string[];
+  region?: string;
+  youtubeSearch?: string;
+}
+
+export const recipes: Recipe[] = [
+  // ─────── BREAKFAST ───────
+  {
+    id: 1,
+    name: "Fluffy Masala Omelette",
+    category: "breakfast",
+    emoji: "🍳",
+    time: "10 min",
+    servings: 1,
+    difficulty: "Easy",
+    color: "from-yellow-400 to-warm-500",
+    region: "Pan-Indian",
+    description: "A protein-packed Indian-style omelette loaded with onions, tomatoes, green chilies, and aromatic spices.",
+    youtubeSearch: "masala omelette recipe",
+    ingredients: [
+      { item: "Eggs", amount: "3", unit: "pieces" },
+      { item: "Onion", amount: "1", unit: "small" },
+      { item: "Tomato", amount: "1", unit: "small" },
+      { item: "Green Chili", amount: "1", unit: "piece" },
+      { item: "Coriander Leaves", amount: "1", unit: "tbsp" },
+      { item: "Turmeric Powder", amount: "0.25", unit: "tsp" },
+      { item: "Red Chili Powder", amount: "0.25", unit: "tsp" },
+      { item: "Salt", amount: "0.5", unit: "tsp" },
+      { item: "Oil or Butter", amount: "1", unit: "tbsp" },
+      { item: "Black Pepper", amount: "0.25", unit: "tsp" }
+    ],
+    steps: [
+      "Finely chop the onion, tomato, green chili, and coriander leaves. Keep them ready.",
+      "Crack 3 eggs into a bowl. Add turmeric powder, red chili powder, salt, and black pepper.",
+      "Beat the eggs vigorously for about 1 minute until frothy. This is the secret to a fluffy omelette!",
+      "Add the chopped onion, tomato, green chili, and coriander to the egg mixture. Mix gently.",
+      "Heat oil or butter in a non-stick pan over medium heat. Let it get hot but not smoking.",
+      "Pour the egg mixture into the pan. Don't stir — let it cook undisturbed for 1-2 minutes.",
+      "When the edges set and the bottom is golden, carefully flip using a spatula. Cook for another 1-2 minutes.",
+      "Slide onto a plate and serve immediately with toast, roti, or just by itself!"
+    ]
+  },
+  {
+    id: 2,
+    name: "Chai (Indian Tea)",
+    category: "breakfast",
+    emoji: "☕",
+    time: "10 min",
+    servings: 2,
+    difficulty: "Easy",
+    color: "from-amber-700 to-amber-900",
+    region: "Pan-Indian",
+    description: "The perfect cup of Indian chai — strong, milky, sweet, and spiced with cardamom and ginger. A daily ritual.",
+    youtubeSearch: "Indian masala chai recipe",
+    ingredients: [
+      { item: "Water", amount: "1", unit: "cup" },
+      { item: "Milk", amount: "1", unit: "cup" },
+      { item: "Tea Leaves (CTC)", amount: "2", unit: "tsp" },
+      { item: "Sugar", amount: "2", unit: "tbsp" },
+      { item: "Ginger (grated)", amount: "0.5", unit: "inch" },
+      { item: "Cardamom Pods", amount: "2", unit: "pieces" },
+      { item: "Crushed Black Pepper", amount: "2", unit: "pinches" }
+    ],
+    steps: [
+      "Crush the cardamom pods slightly to open them. Grate the ginger finely.",
+      "Add water to a saucepan. Add tea leaves, crushed cardamom, grated ginger, and black pepper.",
+      "Bring to a rolling boil on medium-high heat. Let it boil for 2 minutes — the water should turn deep brown.",
+      "Add milk and sugar. Stir well and bring back to a boil.",
+      "Watch carefully — as the chai rises, reduce heat and let it simmer for 2-3 minutes. The color should be a rich golden-brown.",
+      "Strain into cups using a tea strainer. The perfect chai is ready! Serve with biscuits or pakoras."
+    ]
+  },
+  {
+    id: 3,
+    name: "Soft Idli",
+    category: "breakfast",
+    emoji: "🫓",
+    time: "30 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-gray-100 to-warm-200",
+    region: "South Indian",
+    description: "Pillowy-soft steamed rice cakes that are light, healthy, and incredibly satisfying. The soul of South Indian breakfast.",
+    youtubeSearch: "soft idli recipe South Indian",
+    ingredients: [
+      { item: "Idli Rice", amount: "3", unit: "cups" },
+      { item: "Urad Dal (Black Lentils, split)", amount: "1", unit: "cup" },
+      { item: "Fenugreek Seeds", amount: "0.5", unit: "tsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" },
+      { item: "Water", amount: "2", unit: "cups" }
+    ],
+    steps: [
+      "Wash idli rice and urad dal separately. Soak rice for 6 hours and dal with fenugreek seeds for 4 hours.",
+      "Grind the urad dal to a smooth, fluffy batter using a grinder. Add water gradually — the batter should be very light and airy.",
+      "Grind rice to a slightly coarse batter. Combine both batters, add salt, and mix well with your hands (the warmth helps fermentation).",
+      "Cover and ferment at room temperature for 8-12 hours until the batter doubles and smells tangy.",
+      "Grease the idli moulds with oil. Pour the fermented batter into the moulds, filling 3/4.",
+      "Steam in an idli cooker or steamer for 10-12 minutes on medium heat.",
+      "Insert a toothpick — if it comes out clean, idlis are done. Let them rest 2 minutes before unmoulding.",
+      "Serve hot with sambar and coconut chutney!"
+    ]
+  },
+  {
+    id: 4,
+    name: "Crispy Masala Dosa",
+    category: "breakfast",
+    emoji: "🥞",
+    time: "25 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-yellow-600 to-amber-700",
+    region: "South Indian",
+    description: "Golden, paper-thin crispy crepe stuffed with spiced potato masala. The king of South Indian breakfasts.",
+    youtubeSearch: "crispy masala dosa recipe",
+    ingredients: [
+      { item: "Dosa Rice", amount: "3", unit: "cups" },
+      { item: "Urad Dal", amount: "0.75", unit: "cup" },
+      { item: "Chana Dal", amount: "0.25", unit: "cup" },
+      { item: "Fenugreek Seeds", amount: "0.5", unit: "tsp" },
+      { item: "Potatoes (boiled)", amount: "3", unit: "medium" },
+      { item: "Onion", amount: "2", unit: "medium" },
+      { item: "Mustard Seeds", amount: "1", unit: "tsp" },
+      { item: "Turmeric Powder", amount: "0.5", unit: "tsp" },
+      { item: "Green Chilies", amount: "3", unit: "pieces" },
+      { item: "Curry Leaves", amount: "8", unit: "leaves" },
+      { item: "Oil", amount: "4", unit: "tbsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" },
+      { item: "Coriander Leaves", amount: "2", unit: "tbsp" }
+    ],
+    steps: [
+      "Soak rice and dals separately for 5-6 hours. Grind to a smooth batter. Ferment overnight.",
+      "MAKE POTATO MASALA: Heat oil in a pan. Add mustard seeds and curry leaves — let them splutter.",
+      "Add sliced onions and green chilies. Sauté until golden. Add turmeric.",
+      "Add boiled, roughly mashed potatoes. Mix well, add salt and coriander. Set aside.",
+      "Heat a flat iron griddle (tawa) on high. Add a few drops of water — it should sizzle immediately.",
+      "Pour a ladleful of batter in the centre. Spread quickly in concentric circles to make a thin, even crepe.",
+      "Drizzle oil around the edges. Cook until the edges turn golden and the surface looks dry.",
+      "Place a spoonful of potato masala in the centre. Fold one side over to form a roll.",
+      "Serve immediately with coconut chutney and sambar!"
+    ]
+  },
+  {
+    id: 5,
+    name: "Medu Vada",
+    category: "breakfast",
+    emoji: "🍩",
+    time: "30 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-amber-500 to-yellow-600",
+    region: "South Indian",
+    description: "Crispy on the outside, fluffy on the inside — these savory lentil doughnuts are a South Indian breakfast icon.",
+    youtubeSearch: "medu vada crispy recipe",
+    ingredients: [
+      { item: "Urad Dal (soaked 4 hrs)", amount: "1", unit: "cup" },
+      { item: "Green Chilies", amount: "2", unit: "pieces" },
+      { item: "Ginger", amount: "0.5", unit: "inch" },
+      { item: "Curry Leaves", amount: "8", unit: "leaves" },
+      { item: "Black Pepper", amount: "0.5", unit: "tsp" },
+      { item: "Salt", amount: "1", unit: "tsp" },
+      { item: "Oil", amount: "3", unit: "cups" }
+    ],
+    steps: [
+      "Drain soaked urad dal well. Grind to a very thick, fluffy batter using minimal water. The batter should not drip.",
+      "Add chopped green chilies, ginger, curry leaves, black pepper, and salt. Mix well.",
+      "Wet your palm with water. Take a ball of batter and flatten it. Make a hole in the centre using your thumb.",
+      "Heat oil to 170°C (340°F). Gently slide each vada into hot oil.",
+      "Fry on medium heat for 4-5 minutes, turning once, until evenly golden brown.",
+      "Drain on paper towels. Serve hot with coconut chutney and sambar!"
+    ]
+  },
+  {
+    id: 6,
+    name: "Upma",
+    category: "breakfast",
+    emoji: "🥣",
+    time: "20 min",
+    servings: 3,
+    difficulty: "Easy",
+    color: "from-yellow-200 to-warm-300",
+    region: "South Indian",
+    description: "A savory semolina porridge tempered with mustard seeds, curry leaves, and vegetables. Quick, filling, and delicious.",
+    youtubeSearch: "South Indian upma recipe",
+    ingredients: [
+      { item: "Semolina (Rava / Sooji)", amount: "1", unit: "cup" },
+      { item: "Water", amount: "2.5", unit: "cups" },
+      { item: "Onion", amount: "1", unit: "medium" },
+      { item: "Green Chilies", amount: "2", unit: "pieces" },
+      { item: "Mustard Seeds", amount: "1", unit: "tsp" },
+      { item: "Urad Dal", amount: "1", unit: "tsp" },
+      { item: "Chana Dal", amount: "1", unit: "tsp" },
+      { item: "Curry Leaves", amount: "8", unit: "leaves" },
+      { item: "Ginger", amount: "0.5", unit: "inch" },
+      { item: "Oil or Ghee", amount: "2", unit: "tbsp" },
+      { item: "Salt", amount: "1", unit: "tsp" },
+      { item: "Coriander Leaves", amount: "2", unit: "tbsp" },
+      { item: "Cashews", amount: "10", unit: "pieces" }
+    ],
+    steps: [
+      "Dry roast semolina in a pan on medium heat for 3-4 minutes until lightly golden and aromatic. Set aside.",
+      "Heat oil or ghee in the same pan. Add mustard seeds and let them splutter.",
+      "Add urad dal, chana dal, and cashews — fry until lightly golden.",
+      "Add curry leaves, green chilies, and ginger. Sauté for 30 seconds.",
+      "Add sliced onions and cook until translucent, about 3 minutes.",
+      "Add 2.5 cups of boiling water and salt. Mix well and bring to a rolling boil.",
+      "Slowly add the roasted semolina while stirring continuously to avoid lumps.",
+      "Reduce heat, cover, and cook for 2 minutes. Fluff with a fork.",
+      "Garnish with coriander leaves. Serve hot with coconut chutney!"
+    ]
+  },
+  {
+    id: 7,
+    name: "Pongal",
+    category: "breakfast",
+    emoji: "🍲",
+    time: "30 min",
+    servings: 4,
+    difficulty: "Easy",
+    color: "from-yellow-300 to-amber-500",
+    region: "South Indian (Tamil Nadu)",
+    description: "A heavenly, creamy rice-and-lentil porridge tempered in ghee with cumin, pepper, and cashews. Tamil Nadu's most beloved breakfast.",
+    youtubeSearch: "ven pongal recipe Tamil",
+    ingredients: [
+      { item: "Raw Rice", amount: "1", unit: "cup" },
+      { item: "Moong Dal (Yellow)", amount: "0.5", unit: "cup" },
+      { item: "Ghee", amount: "3", unit: "tbsp" },
+      { item: "Cumin Seeds", amount: "1.5", unit: "tsp" },
+      { item: "Black Pepper (whole)", amount: "1.5", unit: "tsp" },
+      { item: "Cashews", amount: "15", unit: "pieces" },
+      { item: "Ginger", amount: "1", unit: "inch" },
+      { item: "Curry Leaves", amount: "10", unit: "leaves" },
+      { item: "Asafoetida", amount: "1", unit: "pinch" },
+      { item: "Salt", amount: "1", unit: "tsp" },
+      { item: "Water", amount: "4", unit: "cups" }
+    ],
+    steps: [
+      "Wash rice and moong dal together. Drain and set aside.",
+      "Heat a pressure cooker on medium. Dry roast moong dal until faintly golden — about 2 minutes.",
+      "Add 4 cups of water, rice, salt, and grated ginger. Pressure cook for 4-5 whistles until very soft and mushy.",
+      "While the rice cooks, heat ghee in a small pan. Fry cashews until golden, remove.",
+      "In the same ghee, add cumin seeds, whole peppercorns, curry leaves, and asafoetida. Let them splutter.",
+      "Open the pressure cooker after pressure releases. Mash the rice-dal mixture well.",
+      "Pour the ghee tempering over it. Add fried cashews. Mix thoroughly.",
+      "Serve hot in bowls with sambar and coconut chutney, and don't forget extra ghee on top!"
+    ]
+  },
+  {
+    id: 8,
+    name: "Poha (Flattened Rice)",
+    category: "breakfast",
+    emoji: "🍽️",
+    time: "15 min",
+    servings: 3,
+    difficulty: "Easy",
+    color: "from-yellow-400 to-warm-400",
+    region: "Central Indian",
+    description: "Soft, fluffy flattened rice tempered with mustard seeds, onions, and turmeric. One of India's most popular quick breakfasts.",
+    youtubeSearch: "poha recipe Indian breakfast",
+    ingredients: [
+      { item: "Flattened Rice (Poha)", amount: "2", unit: "cups" },
+      { item: "Onion", amount: "1", unit: "medium" },
+      { item: "Mustard Seeds", amount: "1", unit: "tsp" },
+      { item: "Green Chilies", amount: "2", unit: "pieces" },
+      { item: "Curry Leaves", amount: "8", unit: "leaves" },
+      { item: "Turmeric Powder", amount: "0.5", unit: "tsp" },
+      { item: "Oil", amount: "2", unit: "tbsp" },
+      { item: "Salt", amount: "1", unit: "tsp" },
+      { item: "Lemon Juice", amount: "1", unit: "tbsp" },
+      { item: "Sugar", amount: "0.5", unit: "tsp" },
+      { item: "Coriander Leaves", amount: "2", unit: "tbsp" },
+      { item: "Sev (crispy noodles)", amount: "4", unit: "tbsp" }
+    ],
+    steps: [
+      "Rinse poha in a strainer under running water for 30 seconds. Drain and let it sit for 5 minutes — it will soften.",
+      "Add salt, turmeric, and sugar to the poha. Mix gently with a fork so the grains separate.",
+      "Heat oil in a pan. Add mustard seeds and let them splutter.",
+      "Add curry leaves, green chilies, and sliced onions. Sauté until onions are translucent.",
+      "Add the poha and gently fold it in — avoid breaking the flakes.",
+      "Cover and heat for 2 minutes. Sprinkle lemon juice and mix gently.",
+      "Garnish with coriander leaves and crispy sev. Serve hot!"
+    ]
+  },
+
+  // ─────── LUNCH ───────
+  {
+    id: 9,
+    name: "Classic Dal Tadka",
+    category: "lunch",
+    emoji: "🍛",
+    time: "30 min",
+    servings: 4,
+    difficulty: "Easy",
+    color: "from-warm-400 to-warm-600",
+    region: "Pan-Indian",
+    description: "Comforting yellow lentils tempered with aromatic spices, ghee, and fresh herbs. A staple in every Indian home.",
+    youtubeSearch: "dal tadka restaurant style recipe",
+    ingredients: [
+      { item: "Toor Dal / Yellow Lentils", amount: "1", unit: "cup" },
+      { item: "Turmeric Powder", amount: "0.5", unit: "tsp" },
+      { item: "Salt", amount: "1", unit: "tsp" },
+      { item: "Water", amount: "3", unit: "cups" },
+      { item: "Ghee", amount: "2", unit: "tbsp" },
+      { item: "Cumin Seeds", amount: "1", unit: "tsp" },
+      { item: "Mustard Seeds", amount: "0.5", unit: "tsp" },
+      { item: "Dried Red Chilies", amount: "2", unit: "pieces" },
+      { item: "Garlic Cloves", amount: "3", unit: "pieces" },
+      { item: "Onion", amount: "1", unit: "medium" },
+      { item: "Tomato", amount: "1", unit: "medium" },
+      { item: "Green Chili", amount: "1", unit: "piece" },
+      { item: "Coriander Leaves", amount: "2", unit: "tbsp" },
+      { item: "Asafoetida (Hing)", amount: "1", unit: "pinch" }
+    ],
+    steps: [
+      "Wash the toor dal thoroughly under running water until the water runs clear. Soak in water for 20 minutes, then drain.",
+      "In a pressure cooker, add the dal, turmeric powder, salt, and 3 cups of water. Cook for 3-4 whistles or until the dal is soft and mushy.",
+      "While the dal cooks, prepare the tadka: Heat ghee in a small pan over medium heat.",
+      "Add cumin seeds and mustard seeds. Let them splutter for about 10 seconds.",
+      "Add dried red chilies, asafoetida, and finely chopped garlic. Sauté for 30 seconds until garlic turns golden.",
+      "Add finely chopped onion and green chili. Sauté until onion turns translucent, about 3-4 minutes.",
+      "Add chopped tomato and cook until it becomes soft and the oil starts to separate, about 4-5 minutes.",
+      "Pour this tempering over the cooked dal and mix well. Add more water if needed to adjust consistency.",
+      "Garnish with fresh coriander leaves and a drizzle of ghee. Serve hot with steamed rice or roti."
+    ]
+  },
+  {
+    id: 10,
+    name: "Vegetable Pulao",
+    category: "lunch",
+    emoji: "🍚",
+    time: "40 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-herb-300 to-warm-500",
+    region: "Pan-Indian",
+    description: "Fragrant basmati rice cooked with mixed vegetables and whole spices. A one-pot wonder that's perfect for lunch.",
+    youtubeSearch: "vegetable pulao recipe Indian",
+    ingredients: [
+      { item: "Basmati Rice", amount: "1.5", unit: "cups" },
+      { item: "Mixed Vegetables (carrot, beans, peas)", amount: "1.5", unit: "cups" },
+      { item: "Onion", amount: "1", unit: "large" },
+      { item: "Tomato", amount: "1", unit: "medium" },
+      { item: "Ginger-Garlic Paste", amount: "1", unit: "tsp" },
+      { item: "Green Chilies", amount: "2", unit: "pieces" },
+      { item: "Bay Leaf", amount: "1", unit: "piece" },
+      { item: "Cinnamon Stick", amount: "1", unit: "inch" },
+      { item: "Cloves", amount: "3", unit: "pieces" },
+      { item: "Cardamom Pods", amount: "2", unit: "pieces" },
+      { item: "Cumin Seeds", amount: "1", unit: "tsp" },
+      { item: "Garam Masala", amount: "0.5", unit: "tsp" },
+      { item: "Mint Leaves", amount: "2", unit: "tbsp" },
+      { item: "Oil or Ghee", amount: "3", unit: "tbsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" },
+      { item: "Water", amount: "2.25", unit: "cups" }
+    ],
+    steps: [
+      "Wash basmati rice thoroughly and soak in water for 20 minutes. Drain completely.",
+      "Chop all vegetables into small, even-sized pieces. Slice the onion thinly and chop the tomato.",
+      "Heat oil or ghee in a heavy-bottomed pan over medium heat. Add bay leaf, cinnamon, cloves, and cardamom. Let them crackle for 10 seconds.",
+      "Add cumin seeds and let them splutter. Add sliced onions and sauté until golden brown, about 5-6 minutes.",
+      "Add ginger-garlic paste and green chilies. Sauté for 1 minute.",
+      "Add chopped tomato and cook until soft, about 3 minutes.",
+      "Add all the mixed vegetables, salt, and garam masala. Stir well and cook for 2 minutes.",
+      "Add the drained rice and gently mix without breaking the grains. Add 2.25 cups of water and mint leaves. Bring to a boil.",
+      "Cover tightly, reduce heat to the lowest setting, and cook for 15-18 minutes without opening the lid.",
+      "Turn off heat and let it rest covered for 10 minutes. Gently fluff with a fork before serving. Enjoy with raita!"
+    ]
+  },
+  {
+    id: 11,
+    name: "Butter Chicken (Murgh Makhani)",
+    category: "lunch",
+    emoji: "🍗",
+    time: "50 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-orange-400 to-red-500",
+    region: "North Indian (Punjab)",
+    description: "Tender chicken in a velvety, buttery tomato-cream sauce — the most celebrated Indian dish worldwide. Rich, aromatic, and indulgent.",
+    youtubeSearch: "butter chicken murgh makhani recipe",
+    ingredients: [
+      { item: "Chicken (boneless)", amount: "500", unit: "g" },
+      { item: "Yogurt", amount: "0.5", unit: "cup" },
+      { item: "Lemon Juice", amount: "2", unit: "tbsp" },
+      { item: "Red Chili Powder", amount: "1", unit: "tsp" },
+      { item: "Garam Masala", amount: "1", unit: "tsp" },
+      { item: "Ginger-Garlic Paste", amount: "2", unit: "tbsp" },
+      { item: "Butter", amount: "3", unit: "tbsp" },
+      { item: "Oil", amount: "2", unit: "tbsp" },
+      { item: "Onion", amount: "2", unit: "medium" },
+      { item: "Tomatoes", amount: "4", unit: "large" },
+      { item: "Cashews", amount: "10", unit: "pieces" },
+      { item: "Heavy Cream", amount: "0.5", unit: "cup" },
+      { item: "Kasuri Methi (Dry Fenugreek)", amount: "1", unit: "tbsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" },
+      { item: "Sugar", amount: "1", unit: "tsp" }
+    ],
+    steps: [
+      "Marinate chicken with yogurt, lemon juice, red chili powder, garam masala, ginger-garlic paste, and salt for 4 hours (or overnight).",
+      "Cook marinated chicken in a tandoor or grill until charred. Alternatively roast in oven at 220°C for 20 minutes.",
+      "MAKE THE MAKHANI GRAVY: Boil onions, tomatoes, and cashews with 1 cup water for 15 minutes until soft.",
+      "Cool and blend to a perfectly smooth paste. Strain through a fine sieve — this step makes the sauce silky.",
+      "Heat butter and oil together. Add the strained tomato purée. Cook on medium heat, stirring, for 8-10 minutes.",
+      "Add red chili powder, garam masala, salt, and sugar. Cook until oil separates from the sauce.",
+      "Add the cooked chicken pieces and mix. Simmer for 5 minutes.",
+      "Add heavy cream and crushed kasuri methi. Mix and simmer for 2 more minutes.",
+      "Serve with naan, paratha, or steamed rice!"
+    ]
+  },
+  {
+    id: 12,
+    name: "Rajma (Kidney Bean Curry)",
+    category: "lunch",
+    emoji: "🫘",
+    time: "45 min",
+    servings: 4,
+    difficulty: "Easy",
+    color: "from-red-600 to-warm-700",
+    region: "North Indian",
+    description: "Creamy red kidney beans cooked in a rich onion-tomato gravy. Comfort food at its finest, best with steamed rice.",
+    youtubeSearch: "rajma recipe Indian style",
+    ingredients: [
+      { item: "Kidney Beans (soaked overnight)", amount: "2", unit: "cups" },
+      { item: "Onion", amount: "2", unit: "medium" },
+      { item: "Tomatoes", amount: "3", unit: "medium" },
+      { item: "Ginger-Garlic Paste", amount: "2", unit: "tbsp" },
+      { item: "Red Chili Powder", amount: "1", unit: "tsp" },
+      { item: "Coriander Powder", amount: "1.5", unit: "tsp" },
+      { item: "Turmeric Powder", amount: "0.5", unit: "tsp" },
+      { item: "Garam Masala", amount: "1", unit: "tsp" },
+      { item: "Oil", amount: "3", unit: "tbsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" },
+      { item: "Coriander Leaves", amount: "3", unit: "tbsp" }
+    ],
+    steps: [
+      "Pressure cook soaked kidney beans with water and salt for 5-6 whistles until very tender.",
+      "Heat oil in a kadhai. Finely chop onions and fry until deep golden brown — about 8-10 minutes.",
+      "Add ginger-garlic paste and sauté for 2 minutes until raw aroma disappears.",
+      "Add finely chopped tomatoes, red chili powder, coriander powder, and turmeric. Cook on medium heat until tomatoes break down completely and oil rises to the surface, about 8-10 minutes.",
+      "Add the cooked rajma along with 1 cup of the cooking liquid. Mash some beans against the side of the pot for a thick gravy.",
+      "Simmer on low heat for 10-12 minutes, stirring occasionally.",
+      "Add garam masala and mix. Taste and adjust salt.",
+      "Garnish with coriander leaves. Serve over steamed rice — this is Rajma Chawal at its best!"
+    ]
+  },
+  {
+    id: 13,
+    name: "Sambar",
+    category: "lunch",
+    emoji: "🥘",
+    time: "35 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-orange-600 to-warm-700",
+    region: "South Indian",
+    description: "A tangy, spiced lentil and vegetable broth that pairs perfectly with idli, dosa, or rice. The lifeline of South Indian cuisine.",
+    youtubeSearch: "sambar recipe South Indian",
+    ingredients: [
+      { item: "Toor Dal", amount: "0.75", unit: "cup" },
+      { item: "Tamarind Pulp", amount: "3", unit: "tbsp" },
+      { item: "Sambar Powder", amount: "2", unit: "tbsp" },
+      { item: "Mixed Vegetables (drumstick, brinjal, onion, tomato)", amount: "2", unit: "cups" },
+      { item: "Mustard Seeds", amount: "1", unit: "tsp" },
+      { item: "Curry Leaves", amount: "10", unit: "leaves" },
+      { item: "Dried Red Chilies", amount: "2", unit: "pieces" },
+      { item: "Asafoetida", amount: "1", unit: "pinch" },
+      { item: "Oil", amount: "2", unit: "tbsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" },
+      { item: "Coriander Leaves", amount: "2", unit: "tbsp" }
+    ],
+    steps: [
+      "Pressure cook toor dal with turmeric and water until mushy. Beat it smooth with a spoon.",
+      "Soak tamarind in 1 cup warm water for 10 minutes. Squeeze out the pulp and discard fibres.",
+      "Cook the vegetables in the tamarind water with sambar powder and salt until tender — about 8-10 minutes.",
+      "Add the cooked dal. Mix well and bring to a simmer.",
+      "Heat oil in a small pan. Add mustard seeds — let them splutter. Add curry leaves, red chilies, and asafoetida.",
+      "Pour this tempering over the sambar. Simmer for 5 more minutes.",
+      "Garnish with coriander leaves. Serve hot with idli, dosa, or rice!"
+    ]
+  },
+
+  // ─────── DINNER ───────
+  {
+    id: 14,
+    name: "Aloo Gobi (Potato & Cauliflower)",
+    category: "dinner",
+    emoji: "🥘",
+    time: "35 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-herb-400 to-herb-600",
+    region: "North Indian",
+    description: "A dry curry of tender potatoes and cauliflower florets tossed in aromatic spices. Pure comfort food.",
+    youtubeSearch: "aloo gobi recipe restaurant style",
+    ingredients: [
+      { item: "Potatoes", amount: "2", unit: "medium" },
+      { item: "Cauliflower", amount: "1", unit: "medium" },
+      { item: "Onion", amount: "1", unit: "large" },
+      { item: "Tomato", amount: "2", unit: "medium" },
+      { item: "Green Chilies", amount: "2", unit: "pieces" },
+      { item: "Ginger-Garlic Paste", amount: "1", unit: "tbsp" },
+      { item: "Turmeric Powder", amount: "0.5", unit: "tsp" },
+      { item: "Red Chili Powder", amount: "1", unit: "tsp" },
+      { item: "Coriander Powder", amount: "1", unit: "tbsp" },
+      { item: "Cumin Seeds", amount: "1", unit: "tsp" },
+      { item: "Garam Masala", amount: "0.5", unit: "tsp" },
+      { item: "Oil", amount: "3", unit: "tbsp" },
+      { item: "Salt", amount: "1", unit: "tsp" },
+      { item: "Coriander Leaves", amount: "2", unit: "tbsp" }
+    ],
+    steps: [
+      "Wash and cut potatoes into 1-inch cubes. Cut cauliflower into small florets. Optionally, soak florets in warm salted water for 10 minutes.",
+      "Heat oil in a large pan or kadhai over medium heat. Add cumin seeds and let them splutter.",
+      "Add chopped onion and sauté until golden brown, about 5-6 minutes. Add green chilies.",
+      "Add ginger-garlic paste and sauté for 1 minute until the raw smell disappears.",
+      "Add chopped tomatoes, turmeric, red chili powder, and coriander powder. Cook until tomatoes are very soft and oil separates, about 5 minutes.",
+      "Add the potato cubes and mix well. Add 1/4 cup water, cover, and cook for 5 minutes.",
+      "Add cauliflower florets, salt, and another splash of water if needed. Cover and cook for 10-12 minutes, stirring occasionally.",
+      "When potatoes and cauliflower are tender, add garam masala and mix well. Cook uncovered for 2 minutes to dry out any excess moisture.",
+      "Garnish with fresh coriander leaves. Serve hot with roti, paratha, or rice!"
+    ]
+  },
+  {
+    id: 15,
+    name: "Paneer Tikka Masala",
+    category: "dinner",
+    emoji: "🧀",
+    time: "45 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-orange-500 to-red-600",
+    region: "North Indian",
+    description: "Grilled paneer cubes bathed in a smoky, creamy tomato-spice gravy. A vegetarian masterpiece that rivals any meat dish.",
+    youtubeSearch: "paneer tikka masala recipe restaurant",
+    ingredients: [
+      { item: "Paneer", amount: "400", unit: "g" },
+      { item: "Yogurt", amount: "0.5", unit: "cup" },
+      { item: "Red Chili Powder", amount: "1.5", unit: "tsp" },
+      { item: "Garam Masala", amount: "1.5", unit: "tsp" },
+      { item: "Ginger-Garlic Paste", amount: "2", unit: "tbsp" },
+      { item: "Onion", amount: "2", unit: "medium" },
+      { item: "Tomatoes", amount: "3", unit: "medium" },
+      { item: "Heavy Cream", amount: "0.25", unit: "cup" },
+      { item: "Kasuri Methi", amount: "1", unit: "tbsp" },
+      { item: "Butter", amount: "2", unit: "tbsp" },
+      { item: "Oil", amount: "3", unit: "tbsp" },
+      { item: "Coriander Powder", amount: "1", unit: "tsp" },
+      { item: "Turmeric Powder", amount: "0.5", unit: "tsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" }
+    ],
+    steps: [
+      "Cut paneer into cubes. Marinate with yogurt, 1 tsp red chili powder, 0.5 tsp garam masala, ginger-garlic paste, and salt for 30 minutes.",
+      "Skewer or pan-fry the marinated paneer on high heat until charred on the edges. Set aside.",
+      "In the same pan, heat butter and oil. Fry onions until deep golden — about 8 minutes.",
+      "Add tomatoes, remaining ginger-garlic paste, coriander powder, turmeric, red chili powder. Cook until oil separates.",
+      "Cool slightly. Blend the gravy to a smooth paste and return to pan.",
+      "Simmer on medium heat for 5 minutes. Add grilled paneer pieces.",
+      "Add heavy cream and crushed kasuri methi. Stir and simmer for 3 minutes.",
+      "Add remaining garam masala. Adjust salt. Garnish with cream swirls. Serve with garlic naan!"
+    ]
+  },
+  {
+    id: 16,
+    name: "Chettinad Chicken Curry",
+    category: "dinner",
+    emoji: "🍖",
+    time: "55 min",
+    servings: 4,
+    difficulty: "Hard",
+    color: "from-red-700 to-spice-700",
+    region: "South Indian (Tamil Nadu)",
+    description: "An explosively bold, fiery curry from the Chettinad region — packed with freshly ground spices, star anise, and kalpasi. Unforgettable.",
+    youtubeSearch: "Chettinad chicken curry recipe authentic",
+    ingredients: [
+      { item: "Chicken (bone-in)", amount: "750", unit: "g" },
+      { item: "Onion", amount: "2", unit: "large" },
+      { item: "Tomatoes", amount: "2", unit: "medium" },
+      { item: "Ginger-Garlic Paste", amount: "2", unit: "tbsp" },
+      { item: "Coconut (grated)", amount: "0.5", unit: "cup" },
+      { item: "Dried Red Chilies", amount: "8", unit: "pieces" },
+      { item: "Black Pepper", amount: "1", unit: "tsp" },
+      { item: "Cumin Seeds", amount: "1", unit: "tsp" },
+      { item: "Fennel Seeds", amount: "1", unit: "tsp" },
+      { item: "Cinnamon Stick", amount: "1", unit: "inch" },
+      { item: "Star Anise", amount: "1", unit: "piece" },
+      { item: "Cloves", amount: "4", unit: "pieces" },
+      { item: "Curry Leaves", amount: "15", unit: "leaves" },
+      { item: "Oil", amount: "4", unit: "tbsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" },
+      { item: "Coriander Leaves", amount: "3", unit: "tbsp" }
+    ],
+    steps: [
+      "DRY ROAST: On a dry pan, roast dried red chilies, black pepper, cumin, fennel, cinnamon, star anise, and cloves for 2-3 minutes until aromatic.",
+      "Add grated coconut to the pan. Toast until golden. Cool and grind to a fine paste with a little water. This is your Chettinad masala.",
+      "Heat oil in a kadhai. Add curry leaves and sliced onions. Fry until deep golden brown.",
+      "Add ginger-garlic paste and tomatoes. Cook until oil separates — about 8 minutes.",
+      "Add the ground Chettinad masala paste. Fry for 4-5 minutes on medium heat, stirring constantly.",
+      "Add chicken pieces and mix to coat well with the masala. Sear for 3-4 minutes.",
+      "Add 1 cup water and salt. Cover and cook for 25-30 minutes until chicken is done and oil floats on top.",
+      "Garnish with coriander leaves. Serve with steamed rice, parotta, or idli!"
+    ]
+  },
+  {
+    id: 17,
+    name: "Palak Paneer",
+    category: "dinner",
+    emoji: "🥬",
+    time: "30 min",
+    servings: 4,
+    difficulty: "Easy",
+    color: "from-green-500 to-herb-600",
+    region: "North Indian",
+    description: "Soft paneer cubes in a vibrant, creamy spinach gravy lightly spiced with cumin and garam masala. Nutritious and utterly delicious.",
+    youtubeSearch: "palak paneer recipe Indian restaurant",
+    ingredients: [
+      { item: "Spinach (palak)", amount: "500", unit: "g" },
+      { item: "Paneer", amount: "250", unit: "g" },
+      { item: "Onion", amount: "1", unit: "large" },
+      { item: "Tomato", amount: "1", unit: "medium" },
+      { item: "Ginger-Garlic Paste", amount: "1", unit: "tbsp" },
+      { item: "Green Chilies", amount: "2", unit: "pieces" },
+      { item: "Cumin Seeds", amount: "1", unit: "tsp" },
+      { item: "Garam Masala", amount: "0.5", unit: "tsp" },
+      { item: "Heavy Cream", amount: "3", unit: "tbsp" },
+      { item: "Oil or Butter", amount: "2", unit: "tbsp" },
+      { item: "Salt", amount: "1", unit: "tsp" }
+    ],
+    steps: [
+      "Blanch spinach in boiling water for 2 minutes. Transfer to ice water immediately to retain the bright green colour.",
+      "Blend the blanched spinach with green chilies to a smooth purée. Set aside.",
+      "Heat oil in a pan. Add cumin seeds. Add finely chopped onions and fry until golden.",
+      "Add ginger-garlic paste and chopped tomato. Cook until oil separates, about 5 minutes.",
+      "Add the spinach purée. Add salt and cook for 5 minutes on medium heat.",
+      "Cut paneer into cubes. Lightly fry them in butter for 2 minutes until golden and add to the gravy.",
+      "Add cream and garam masala. Simmer for 3 minutes. Adjust consistency with a little water.",
+      "Serve hot with naan, roti, or rice!"
+    ]
+  },
+  {
+    id: 18,
+    name: "Kerala Fish Curry",
+    category: "dinner",
+    emoji: "🐟",
+    time: "35 min",
+    servings: 4,
+    difficulty: "Medium",
+    color: "from-yellow-600 to-orange-700",
+    region: "South Indian (Kerala)",
+    description: "A fiery, tangy coconut-milk fish curry simmered with kokum and fresh Kerala spices — bold, coastal, and absolutely spectacular.",
+    youtubeSearch: "Kerala fish curry recipe coconut milk",
+    ingredients: [
+      { item: "Fish (King fish / pomfret)", amount: "500", unit: "g" },
+      { item: "Coconut Milk (thick)", amount: "1", unit: "cup" },
+      { item: "Kokum / Kudampuli", amount: "4", unit: "pieces" },
+      { item: "Shallots (pearl onions)", amount: "10", unit: "pieces" },
+      { item: "Green Chilies", amount: "3", unit: "pieces" },
+      { item: "Ginger", amount: "1", unit: "inch" },
+      { item: "Garlic", amount: "5", unit: "cloves" },
+      { item: "Kashmiri Red Chili Powder", amount: "2", unit: "tsp" },
+      { item: "Coriander Powder", amount: "1", unit: "tsp" },
+      { item: "Turmeric Powder", amount: "0.5", unit: "tsp" },
+      { item: "Mustard Seeds", amount: "0.5", unit: "tsp" },
+      { item: "Curry Leaves", amount: "15", unit: "leaves" },
+      { item: "Coconut Oil", amount: "3", unit: "tbsp" },
+      { item: "Salt", amount: "1.5", unit: "tsp" }
+    ],
+    steps: [
+      "Soak kokum in 1/4 cup hot water for 10 minutes to extract the sourness.",
+      "Heat coconut oil in a clay pot or pan. Add mustard seeds and curry leaves.",
+      "Add sliced shallots, green chilies, ginger, and garlic. Sauté until fragrant and golden.",
+      "Add red chili powder, coriander powder, and turmeric. Stir for 1 minute.",
+      "Add the kokum along with its soaking water and 1 cup plain water. Bring to a boil.",
+      "Add cleaned fish pieces and salt. Gently simmer on medium-low heat for 10-12 minutes.",
+      "Pour the thick coconut milk. Simmer for 3 more minutes — do not boil after adding coconut milk.",
+      "Drizzle raw coconut oil on top. Serve with steamed red rice or appam!"
+    ]
+  },
+
+  // ─────── DESSERTS ───────
+  {
+    id: 19,
+    name: "Mango Lassi",
+    category: "dessert",
+    emoji: "🥭",
+    time: "5 min",
+    servings: 2,
+    difficulty: "Easy",
+    color: "from-yellow-400 to-yellow-600",
+    region: "Pan-Indian",
+    description: "A refreshing, creamy yogurt drink blended with sweet mangoes. Perfect for hot summer days.",
+    youtubeSearch: "mango lassi recipe Indian",
+    ingredients: [
+      { item: "Ripe Mango (chopped)", amount: "1", unit: "cup" },
+      { item: "Yogurt / Curd", amount: "1", unit: "cup" },
+      { item: "Milk", amount: "0.5", unit: "cup" },
+      { item: "Sugar", amount: "2", unit: "tbsp" },
+      { item: "Cardamom Powder", amount: "0.25", unit: "tsp" },
+      { item: "Ice Cubes", amount: "4", unit: "pieces" }
+    ],
+    steps: [
+      "If using fresh mangoes, peel and chop them. Frozen mango chunks work great too!",
+      "Add mango chunks, yogurt, milk, sugar, and cardamom powder to a blender.",
+      "Add ice cubes for a chilled, thicker consistency.",
+      "Blend on high for 1-2 minutes until smooth and creamy. No lumps should remain.",
+      "Taste and adjust sugar if needed. Pour into tall glasses.",
+      "Garnish with a pinch of cardamom powder or a few mango pieces on top. Serve immediately!"
+    ]
+  },
+  {
+    id: 20,
+    name: "Gulab Jamun",
+    category: "dessert",
+    emoji: "🟤",
+    time: "45 min",
+    servings: 15,
+    difficulty: "Medium",
+    color: "from-amber-600 to-spice-600",
+    region: "Pan-Indian",
+    description: "Soft, melt-in-your-mouth milk solid dumplings soaked in rose-scented sugar syrup. Pure bliss!",
+    youtubeSearch: "gulab jamun recipe soft",
+    ingredients: [
+      { item: "Milk Powder (Khoya)", amount: "1", unit: "cup" },
+      { item: "All-Purpose Flour", amount: "3", unit: "tbsp" },
+      { item: "Baking Soda", amount: "0.25", unit: "tsp" },
+      { item: "Ghee (melted)", amount: "2", unit: "tbsp" },
+      { item: "Milk (warm)", amount: "3-4", unit: "tbsp" },
+      { item: "Sugar", amount: "1.5", unit: "cups" },
+      { item: "Water", amount: "1.5", unit: "cups" },
+      { item: "Cardamom Powder", amount: "0.5", unit: "tsp" },
+      { item: "Rose Water", amount: "1", unit: "tsp" },
+      { item: "Oil (for frying)", amount: "3", unit: "cups" }
+    ],
+    steps: [
+      "MAKE THE SYRUP: Combine sugar and water in a pan. Boil for 7-8 minutes until slightly sticky. Add cardamom powder and rose water. Keep warm.",
+      "MAKE THE DOUGH: Mix milk powder, flour, and baking soda. Add melted ghee and rub in with fingers.",
+      "Add warm milk one tablespoon at a time to make a soft, smooth dough. Be careful not to over-knead or the jamuns will be hard.",
+      "Divide into 15 equal portions. Roll each into a smooth, crack-free ball. They will expand to double size, so keep them small.",
+      "HEAT OIL: Heat oil to 130°C (265°F) — this is LOW heat. Test with a small piece of dough — it should rise slowly without sputtering.",
+      "Fry jamuns on very low heat, gently stirring, for 7-8 minutes until dark golden brown from all sides. Don't rush this step!",
+      "Immediately transfer the hot jamuns into the warm sugar syrup. Let them soak for at least 1-2 hours.",
+      "Serve warm or at room temperature, garnished with sliced almonds or pistachios."
+    ]
+  },
+
+  // ─────── SNACKS ───────
+  {
+    id: 21,
+    name: "Crispy Samosas",
+    category: "snack",
+    emoji: "🔺",
+    time: "60 min",
+    servings: 12,
+    difficulty: "Hard",
+    color: "from-spice-400 to-spice-600",
+    region: "Pan-Indian",
+    description: "Golden, flaky pastry filled with spiced potatoes and peas. The ultimate Indian snack that everyone loves.",
+    youtubeSearch: "crispy samosa recipe Indian street food",
+    ingredients: [
+      { item: "All-Purpose Flour (Maida)", amount: "2", unit: "cups" },
+      { item: "Oil (for dough)", amount: "4", unit: "tbsp" },
+      { item: "Salt (for dough)", amount: "0.5", unit: "tsp" },
+      { item: "Water (for dough)", amount: "0.5", unit: "cup" },
+      { item: "Potatoes", amount: "3", unit: "medium" },
+      { item: "Green Peas", amount: "0.5", unit: "cup" },
+      { item: "Cumin Seeds", amount: "1", unit: "tsp" },
+      { item: "Garam Masala", amount: "1", unit: "tsp" },
+      { item: "Red Chili Powder", amount: "0.5", unit: "tsp" },
+      { item: "Coriander Powder", amount: "1", unit: "tsp" },
+      { item: "Amchur (Dry Mango Powder)", amount: "0.5", unit: "tsp" },
+      { item: "Green Chilies", amount: "2", unit: "pieces" },
+      { item: "Ginger (finely chopped)", amount: "1", unit: "inch" },
+      { item: "Fresh Coriander", amount: "2", unit: "tbsp" },
+      { item: "Oil (for deep frying)", amount: "4", unit: "cups" },
+      { item: "Salt (for filling)", amount: "1", unit: "tsp" }
+    ],
+    steps: [
+      "MAKE THE DOUGH: Mix flour, salt, and 4 tbsp oil. Rub with fingers until it resembles breadcrumbs. Add water gradually to make a stiff dough. Cover and rest for 30 minutes.",
+      "MAKE THE FILLING: Boil potatoes until fork-tender. Peel and mash them roughly (leave some small chunks for texture).",
+      "Heat 2 tbsp oil in a pan. Add cumin seeds, then green chilies and ginger. Sauté for 30 seconds.",
+      "Add peas and cook for 2 minutes. Add all spices — garam masala, red chili powder, coriander powder, amchur, and salt.",
+      "Add mashed potatoes and mix well. Cook for 2-3 minutes. Add coriander leaves. Let the filling cool completely.",
+      "SHAPE THE SAMOSAS: Divide dough into 6 balls. Roll each into an oval and cut in half to get 12 semi-circles.",
+      "Moisten the straight edge with water, form a cone, and fill with 1-2 tbsp of potato filling. Seal the top edge firmly with water.",
+      "FRY: Heat oil to 160°C (325°F) — not too hot! Fry samosas on medium-low heat for 8-10 minutes, turning occasionally, until deep golden and crispy.",
+      "Drain on paper towels. Serve hot with green chutney and tamarind chutney!"
+    ]
+  },
+  {
+    id: 22,
+    name: "Bread Pakora",
+    category: "snack",
+    emoji: "🍞",
+    time: "25 min",
+    servings: 8,
+    difficulty: "Easy",
+    color: "from-warm-300 to-spice-500",
+    region: "North Indian",
+    description: "Crispy, golden bread slices stuffed with spiced potato filling and deep-fried to perfection. Rainy day favorite!",
+    youtubeSearch: "bread pakora recipe Indian",
+    ingredients: [
+      { item: "Bread Slices", amount: "8", unit: "pieces" },
+      { item: "Gram Flour (Besan)", amount: "1", unit: "cup" },
+      { item: "Potatoes (boiled & mashed)", amount: "2", unit: "medium" },
+      { item: "Green Chilies", amount: "2", unit: "pieces" },
+      { item: "Coriander Leaves", amount: "2", unit: "tbsp" },
+      { item: "Cumin Seeds", amount: "0.5", unit: "tsp" },
+      { item: "Red Chili Powder", amount: "0.5", unit: "tsp" },
+      { item: "Salt", amount: "1", unit: "tsp" },
+      { item: "Turmeric Powder", amount: "0.25", unit: "tsp" },
+      { item: "Oil (for frying)", amount: "3", unit: "cups" },
+      { item: "Water (for batter)", amount: "0.75", unit: "cup" }
+    ],
+    steps: [
+      "MAKE THE FILLING: Mix mashed potatoes, chopped green chilies, coriander, cumin seeds, red chili powder, turmeric, and salt.",
+      "MAKE THE BATTER: Whisk gram flour with water, salt, and a pinch of turmeric until smooth and thick (like pancake batter).",
+      "Take a bread slice, spread a generous layer of potato filling on it, and cover with another slice. Press gently.",
+      "Cut each sandwich diagonally into 2 triangles.",
+      "Heat oil to 170°C (340°F). Dip each triangle in the besan batter, coating evenly on all sides.",
+      "Carefully slide into hot oil. Fry on medium heat for 3-4 minutes per side until deep golden and crispy.",
+      "Drain on paper towels. Serve hot with green chutney and ketchup!"
+    ]
+  }
+];
+
+export const allIngredients = [
+  "Toor Dal", "Rice", "Basmati Rice", "Idli Rice", "Urad Dal", "Moong Dal", "Chana Dal",
+  "All-Purpose Flour", "Gram Flour", "Semolina (Rava)", "Poha (Flattened Rice)",
+  "Milk Powder", "Yogurt", "Milk", "Ghee", "Oil", "Coconut Oil", "Butter",
+  "Paneer", "Chicken", "Eggs", "Fish",
+  "Potatoes", "Onion", "Tomato", "Cauliflower", "Green Peas", "Spinach",
+  "Carrot", "Beans", "Mango", "Coconut", "Coconut Milk", "Cashews",
+  "Ginger", "Garlic", "Green Chilies", "Dried Red Chilies",
+  "Coriander Leaves", "Mint Leaves", "Curry Leaves", "Fenugreek Seeds",
+  "Cumin Seeds", "Mustard Seeds", "Fennel Seeds", "Fenugreek Seeds",
+  "Black Pepper", "Asafoetida",
+  "Turmeric Powder", "Red Chili Powder", "Coriander Powder", "Sambar Powder",
+  "Garam Masala", "Amchur", "Kasuri Methi",
+  "Salt", "Sugar", "Tea Leaves",
+  "Rose Water", "Tamarind", "Lemon Juice",
+  "Baking Soda", "Bread Slices", "Water", "Ice Cubes"
+];

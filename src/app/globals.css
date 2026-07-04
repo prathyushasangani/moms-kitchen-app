@@ -1,26 +1,247 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-warm-50: #FFF8F0;
+  --color-warm-100: #FFEFD6;
+  --color-warm-200: #FFDDB3;
+  --color-warm-300: #FFC580;
+  --color-warm-400: #FFA64D;
+  --color-warm-500: #FF8C1A;
+  --color-warm-600: #E67500;
+  --color-warm-700: #B35C00;
+  --color-warm-800: #804200;
+  --color-warm-900: #4D2800;
+
+  --color-spice-50: #FFF5F5;
+  --color-spice-100: #FED7D7;
+  --color-spice-200: #FEB2B2;
+  --color-spice-300: #FC8181;
+  --color-spice-400: #F56565;
+  --color-spice-500: #E53E3E;
+  --color-spice-600: #C53030;
+  --color-spice-700: #9B2C2C;
+  --color-spice-800: #822727;
+  --color-spice-900: #63171B;
+
+  --color-herb-50: #F0FFF4;
+  --color-herb-100: #C6F6D5;
+  --color-herb-200: #9AE6B4;
+  --color-herb-300: #68D391;
+  --color-herb-400: #48BB78;
+  --color-herb-500: #38A169;
+  --color-herb-600: #2F855A;
+  --color-herb-700: #276749;
+  --color-herb-800: #22543D;
+  --color-herb-900: #1C4532;
+
+  --color-cream-50: #FFFDF7;
+  --color-cream-100: #FFF9E8;
+  --color-cream-200: #FFF3D1;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FFF8F0; }
+::-webkit-scrollbar-thumb { background: #FFC580; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #FFA64D; }
+
+/* Animations */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(255,140,26,0.3); } 50% { box-shadow: 0 0 40px rgba(255,140,26,0.6); } }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(0) scaleX(1); } 50% { opacity: 0.6; } 100% { opacity: 0; transform: translateY(-60px) scaleX(1.5); } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+@keyframes checkmark { 0% { stroke-dashoffset: 50; } 100% { stroke-dashoffset: 0; } }
+@keyframes scaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes borderDance { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.animate-fadeInUp { animation: fadeInUp 0.7s ease-out forwards; }
+.animate-fadeIn { animation: fadeIn 0.5s ease-out forwards; }
+.animate-slideInRight { animation: slideInRight 0.6s ease-out forwards; }
+.animate-slideInLeft { animation: slideInLeft 0.6s ease-out forwards; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+.animate-shake { animation: shake 0.5s ease-in-out; }
+.animate-scaleIn { animation: scaleIn 0.4s ease-out forwards; }
+
+.steam-line { animation: steam 2s ease-out infinite; }
+.steam-line:nth-child(2) { animation-delay: 0.4s; }
+.steam-line:nth-child(3) { animation-delay: 0.8s; }
+
+/* Hero Background */
+.hero-bg {
+    background: linear-gradient(135deg, #FFF8F0 0%, #FFEFD6 25%, #FFDDB3 50%, #FFEFD6 75%, #FFF8F0 100%);
+    background-size: 400% 400%;
+    animation: borderDance 8s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+.hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,140,26,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(229,62,62,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(56,161,105,0.05) 0%, transparent 50%);
+    animation: spin-slow 30s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Recipe Card */
+.recipe-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+.recipe-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(255,140,26,0.15), 0 8px 20px rgba(0,0,0,0.08);
+}
+.recipe-card:hover .recipe-img {
+    transform: scale(1.1);
+}
+.recipe-img {
+    transition: transform 0.6s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Ingredient Tag */
+.ingredient-tag {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    user-select: none;
 }
+.ingredient-tag:hover { transform: scale(1.05); }
+.ingredient-tag.selected {
+    background: linear-gradient(135deg, #FF8C1A, #E67500);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255,140,26,0.4);
+}
+
+/* Category Pill */
+.cat-pill {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.cat-pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #FF8C1A, #E53E3E);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+}
+.cat-pill:hover::before, .cat-pill.active::before { opacity: 1; }
+.cat-pill:hover, .cat-pill.active { color: white; border-color: transparent; transform: scale(1.05); }
+.cat-pill span { position: relative; z-index: 1; }
+
+/* Step Indicator */
+.step-dot {
+    transition: all 0.3s ease;
+}
+.step-dot.active {
+    background: linear-gradient(135deg, #FF8C1A, #E67500);
+    box-shadow: 0 0 15px rgba(255,140,26,0.5);
+    transform: scale(1.3);
+}
+.step-dot.completed {
+    background: linear-gradient(135deg, #48BB78, #38A169);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+    backdrop-filter: blur(8px);
+    background: rgba(45,27,0,0.5);
+}
+
+/* Timer Ring */
+.timer-ring {
+    transition: stroke-dashoffset 1s linear;
+}
+
+/* Toast */
+.toast {
+    animation: slideInRight 0.4s ease-out forwards;
+}
+.toast.removing {
+    animation: slideInRight 0.3s ease-in reverse forwards;
+}
+
+/* Shopping List Item */
+.shop-item {
+    transition: all 0.3s ease;
+}
+.shop-item.checked {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+/* Print Styles */
+@media print {
+    .no-print { display: none !important; }
+    body { background: white; }
+    .recipe-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* Noise Texture Overlay */
+.noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+/* Serving Slider */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: linear-gradient(to right, #FFC580, #FF8C1A);
+    border-radius: 3px;
+    outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #FF8C1A, #E67500);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(255,140,26,0.5);
+}
+
+/* Checklist animation */
+.check-anim {
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: checkmark 0.3s ease forwards;
+}
+
+/* Mobile Nav */
+.mobile-menu { 
+    transform: translateX(100%); 
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+.mobile-menu.open { transform: translateX(0); }
+
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
+.stagger-5 { animation-delay: 0.5s; opacity: 0; }
+.stagger-6 { animation-delay: 0.6s; opacity: 0; }
